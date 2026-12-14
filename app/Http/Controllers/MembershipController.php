@@ -21,9 +21,9 @@ class MembershipController extends Controller
         if (!Auth::check()) return redirect()->route('login');
 
         $request->validate([
-            'plan_id' => 'required|exists:subscription_plans,id',
-            'payment_proof' => 'required|image|max:2048',
-        ]);
+    'plan_id'       => 'required|exists:subscription_plans,id',
+    'payment_proof' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+]);
 
         $plan = SubscriptionPlan::findOrFail($request->plan_id);
         $path = $request->file('payment_proof')->store('proofs', 'public');
